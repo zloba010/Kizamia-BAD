@@ -1,117 +1,4 @@
-/* ============================================================
-   Генератор жалоб на всё подряд
-   Отдел бытовой негодований «Кизамия Бюро»
-   ============================================================ */
-
-// ---------- База абсурдных формулировок ----------
-
-const CATEGORIES = {
-  coffee: {
-    title: "жалоба на преждевременное охлаждение горячего напитка",
-    facts: [
-      "кофе остыл быстрее, чем я успела его морально принять",
-      "между первым и вторым глотком напиток совершил недопустимую термическую диверсию",
-      "чашка вела себя холодно с самого начала, что было заметно по её интонации",
-      "кофе достиг комнатной температуры прежде, чем я достигла первого ряда мыслей о нём",
-      "напиток остыл в момент, когда я отводила взгляд на уведомления, что считаю преднамеренным"
-    ]
-  },
-  neighbor: {
-    title: "жалоба на поведение соседа, соответствующее статусу соседа",
-    facts: [
-      "сосед в 03:17 осуществлял перемещение мебели неизвестного назначения",
-      "сосед включает пылесос в моменты, когда я решаюсь на тишину",
-      "из-за стены доносятся звуки, которые идентифицировать невозможно, но осудить необходимо",
-      "сосед здоровается слишком бодро для человека, живущего на четвёртом этаже без лифта",
-      "дверь соседа закрывается с силой, намекающей на существование у двери личной обиды"
-    ]
-  },
-  bus: {
-    title: "жалоба на расписание транспорта, составленное без учёта моих мыслей",
-    facts: [
-      "автобус №(номер скрыт) проехал мимо за 4 секунды до моего появления на остановке",
-      "транспорт прибыл вовремя, что нарушило мои ожидания опоздания и заставило бежать",
-      "интервал движения составил «как повезёт», что не является единицей измерения",
-      "водитель закрыл двери с поспешностью человека, спасающегося от пассажиров",
-      "маршрутное такси ехало со скоростью, позволяющей его обогнать пешком, но не по обидчивости"
-    ]
-  },
-  internet: {
-    title: "жалоба на качество интернет-соединения в момент особой важности",
-    facts: [
-      "скорость интернета упала ровно на этапе «загрузка 99%» и продержалась там дольше всей загрузки",
-      "Wi-Fi видит соседей, но не видит мою комнату, что напоминает семейный конфликт",
-      "интернет отключился в момент отправки сообщения и вернулся сразу после кнопки «повторить отправку»",
-      "скорость соединения позволяет скачать счастье примерно через 40 минут",
-      "роутер мигает огоньками с видом устройства, скрывающего важную информацию"
-    ]
-  },
-  weather: {
-    title: "жалоба на погодные условия, не согласованные со мной заранее",
-    facts: [
-      "погода обещала по прогнозу одно, а сделала по своему внутреннему убеждению другое",
-      "осадки начались ровно через 11 секунд после того, как я вышла без зонта",
-      "ветер дул строго навстречу независимо от направления моего движения, что физически невозможно",
-      "температура «ощущается как» оказалась личным оскорблением",
-      "солнце вышло только тогда, когда все уже были в помещении"
-    ]
-  },
-  stairs: {
-    title: "жалоба на несоответствие лестницы заявленному количеству этажей",
-    facts: [
-      "лестница содержит на одну ступеньку больше, чем способно выдержать моё карма",
-      "последний пролёт визуально длиннее первого, хотя геометрия утверждает обратное",
-      "перила заканчиваются ровно там, где особенно нужны",
-      "подъём занял столько времени, что за время подъёма устарели две новости",
-      "лифт, разумеется, отсутствует, как и всякая справедливость"
-    ]
-  }
-};
-
-const OPENINGS = [
-  "Настоящим довожу до вашего сведения следующее.",
-  "Заявляю официально, бумажно и с чувством выполненного недовольства.",
-  "Обращаюсь к вам по факту вопиющего бытового происшествия.",
-  "Данный документ составлен в состоянии обоснованного возмущения.",
-  "Считаю своим конституционным правом пожаловаться нижеследующее."
-];
-
-const INTRO_FRAMES = [
-  "В {TIME} в помещении по адресу «где-то рядом» было зафиксировано событие, а именно: {FACT}.",
-  "Дата события: сегодня. Время: около того. Суть: {FACT}.",
-  "Согласно моим личным наблюдениям (наиболее достоверный источник), {FACT}.",
-  "Имею честь сообщить, что {FACT}, что является нарушением моих ожиданий.",
-  "Факт установлен. Свидетели: я и мой укоризненный взгляд. Событие: {FACT}."
-];
-
-const DETAILS_PHRASES = [
-  "Особенно возмутительно, что {DETAIL}.",
-  "Отдельным пунктом отмечаю: {DETAIL}.",
-  "Свидетельские показания (мои) подтверждают: {DETAIL}.",
-  "Приложения к жалобе: эмоциональная память, в которой {DETAIL}."
-];
-
-const DEMANDS = [
-  "На основании изложенного ПРОШУ:\n1. Признать событие возмутительным.\n2. Согласиться со мной.\n3. Ничего не делать, но сделать это официально.",
-  "На основании изложенного ПРОШУ:\n1. Внести событие в реестр несправедливостей.\n2. Выдать компенсацию в форме сочувствия (минимум 2 единицы).\n3. Гарантировать, что вселенная учтёт моё мнение хотя бы в этот раз.",
-  "Требую:\n1. Публичного признания моего правоты.\n2. Моральной компенсации в размере одного хорошего дня.\n3. Ответ на настоящую жалобу в течение срока, который я ещё не придумала."
-];
-
-const CLOSINGS = [
-  "С уважением и лёгким возмущением,\nзаявитель.",
-  "Ожидаю ответа. Надеюсь на понимание. Не надеюсь на результат.\nЗаявитель.",
-  "Подпись: (подпись неразборчива, но полна решимости).\nЗаявитель.",
-  "Приложение: список других жалоб, которые я пока сдерживаю.\nЗаявитель."
-];
-
-const RESPONSE_NOTES = [
-  "Примечание бюро: жалоба зарегистрирована, рассмотрена и торжественно отложена в вечный ящик.",
-  "Примечание бюро: ваша жалоба вызывает у нас глубокое сочувствие и ноль полномочий.",
-  "Примечание бюро: по статистике бюро, 100% подобных жалоб справедливы и 0% решаемы.",
-  "Примечание бюро: копия жалобы направлена во вселенную. Ответ ожидается в порядке живой очереди."
-];
-
-// ---------- Служебные функции ----------
+/* complaint.js */
 
 function pickRandom(arr) {
   return arr[Math.floor(Math.random() * arr.length)];
@@ -134,11 +21,23 @@ function formatTime() {
   return pad(d.getHours()) + ":" + pad(d.getMinutes());
 }
 
-// ---------- Генерация документа ----------
+// Инициализация: объединяем базовые и пользовательские шаблоны
+let templates = StorageManager.mergeTemplates(TEMPLATES, StorageManager.getTemplates());
+
+function populateCategories() {
+  const select = document.getElementById("category");
+  const cats = templates.complaint.categories;
+  for (const key in cats) {
+    const option = document.createElement("option");
+    option.value = key;
+    option.textContent = cats[key].title;
+    select.appendChild(option);
+  }
+}
 
 function generateComplaint() {
   const catKey = document.getElementById("category").value;
-  const cat = CATEGORIES[catKey];
+  const cat = templates.complaint.categories[catKey];
   const intensity = parseInt(document.getElementById("intensity").value, 10);
   const details = document.getElementById("details").value.trim();
 
@@ -154,31 +53,28 @@ function generateComplaint() {
   else text += " (сдержанный, на грани великодушия)";
 
   text += "\n\n";
-  text += pickRandom(OPENINGS) + "\n\n";
+  text += pickRandom(templates.complaint.openings) + "\n\n";
 
-  const intro = pickRandom(INTRO_FRAMES)
+  const intro = pickRandom(templates.complaint.frames)
     .replace("{TIME}", formatTime())
     .replace("{FACT}", fact);
   text += intro + "\n\n";
 
   if (details) {
-    text += pickRandom(DETAILS_PHRASES).replace("{DETAIL}", details) + "\n\n";
+    text += pickRandom(templates.complaint.details).replace("{DETAIL}", details) + "\n\n";
   }
 
   if (intensity >= 8) {
-    text += "Дополнительно сообщаю, что ситуация повторяется с периодичностью, ";
-    text += "которую я бы охарактеризовала как «наглую».\n\n";
+    text += "Дополнительно сообщаю, что ситуация повторяется с периодичностью, которую я бы охарактеризовала как «наглую».\n\n";
   }
 
-  text += pickRandom(DEMANDS) + "\n\n";
-  text += pickRandom(CLOSINGS) + "\n\n";
+  text += pickRandom(templates.complaint.demands) + "\n\n";
+  text += pickRandom(templates.complaint.closings) + "\n\n";
   text += "Дата составления: " + formatDate() + "\n";
-  text += pickRandom(RESPONSE_NOTES);
+  text += pickRandom(templates.complaint.notes);
 
   return text;
 }
-
-// ---------- Показ, копирование, скачивание ----------
 
 let currentText = "";
 
@@ -210,11 +106,37 @@ function downloadText() {
   URL.revokeObjectURL(url);
 }
 
-function printDoc() {
-  window.print();
-}
+function saveCustomCategory() {
+  const key = document.getElementById("customCatKey").value.trim();
+  const name = document.getElementById("customCatName").value.trim();
+  const fact = document.getElementById("customCatFact").value.trim();
+  const status = document.getElementById("customStatus");
 
-// ---------- Инициализация ----------
+  if (!key || !name || !fact) {
+    status.textContent = "❌ Заполните все поля!";
+    status.style.color = "#f472b6";
+    return;
+  }
+
+  StorageManager.addCategory('complaint', key, {
+    title: name,
+    facts: [fact]
+  });
+
+  // Обновляем глобальные шаблоны и выпадающий список
+  templates = StorageManager.mergeTemplates(TEMPLATES, StorageManager.getTemplates());
+  const select = document.getElementById("category");
+  select.innerHTML = ''; // Очистить
+  populateCategories();
+  
+  status.textContent = "✅ Категория сохранена!";
+  status.style.color = "#a78bfa";
+  
+  // Очистить поля
+  document.getElementById("customCatKey").value = '';
+  document.getElementById("customCatName").value = '';
+  document.getElementById("customCatFact").value = '';
+}
 
 document.addEventListener("DOMContentLoaded", () => {
   const slider = document.getElementById("intensity");
@@ -223,9 +145,12 @@ document.addEventListener("DOMContentLoaded", () => {
     label.textContent = slider.value;
   });
 
+  populateCategories();
+
   document.getElementById("generateBtn").addEventListener("click", showComplaint);
   document.getElementById("copyBtn").addEventListener("click", copyText);
   document.getElementById("downloadBtn").addEventListener("click", downloadText);
-  document.getElementById("printBtn").addEventListener("click", printDoc);
+  document.getElementById("printBtn").addEventListener("click", () => window.print());
   document.getElementById("againBtn").addEventListener("click", showComplaint);
+  document.getElementById("saveCustomBtn").addEventListener("click", saveCustomCategory);
 });
