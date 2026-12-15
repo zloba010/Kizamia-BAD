@@ -1,1 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Документы для кота — Бюро Абсурдных Документов</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <a class="back-link no-print" href="index.html">← Вернуться в бюро</a>
 
+    <div class="page-header no-print">
+      <h1>🐈 Документы для кота</h1>
+    </div>
+    <p class="page-desc no-print">
+      Официальный канал документооборота между котом и его обслуживающим персоналом.
+      Все документы заверяются мокрой печатью (лапой). Отказ в приёме — по настроению кота.
+    </p>
+
+    <div class="form-block no-print">
+      <div>
+        <label for="catName">Кличка кота (должностного лица)</label>
+        <input type="text" id="catName" placeholder="Например: Барсик, Мурзик, Его Пушность">
+      </div>
+
+      <div>
+        <label for="docType">Тип документа</label>
+        <select id="docType">
+          <option value="feed">🍗 Приказ о немедленной выдаче корма</option>
+          <option value="cable">⚡ Акт о погрызенном проводе</option>
+          <option value="sleep">💤 Заявление на сон 18 часов</option>
+          <option value="complaint">😾 Жалоба на хозяина</option>
+          <option value="report">📊 Ежемесячный отчёт о проделанной работе</option>
+        </select>
+      </div>
+
+      <button class="btn" id="generateBtn">Оформить документ от имени кота</button>
+    </div>
+
+    <div class="paper hidden" id="paper">
+      <div id="docText"></div>
+      <div class="paper-seal">ПЕЧАТЬ<br>(МОКРАЯ,<br>ЛАПА)</div>
+    </div>
+
+    <div class="btn-row no-print" style="margin-top:20px" id="resultButtons">
+      <button class="btn btn-secondary" id="copyBtn">📋 Скопировать</button>
+      <button class="btn btn-secondary" id="downloadBtn">💾 Скачать .txt</button>
+      <button class="btn btn-secondary" id="printBtn">🖨 Печать / PDF</button>
+      <button class="btn btn-secondary" id="againBtn">🔁 Ещё документ</button>
+    </div>
+  </div>
+
+  <script src="cat.js"></script>
+</body>
+</html>
