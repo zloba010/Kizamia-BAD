@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Генератор официальных отмазок — Бюро Абсурдных Документов</title>
+  <title>Генератор отмазок — Бюро Абсурдных Документов</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -14,43 +14,30 @@
       <h1>🎩 Генератор официальных отмазок</h1>
     </div>
     <p class="page-desc no-print">
-      Мы не умеем исправлять ситуацию. Мы умеем описывать её так,
-      чтобы вина звучала как обстоятельство непреодолимой научной силы.
+      Превратим «проспал» в «внезапное нарушение гравитационного поля».
     </p>
 
     <div class="form-block no-print">
       <div>
-        <label for="situation">Что случилось на самом деле</label>
-        <select id="situation">
-          <option value="overslept">😴 Я проспал(а)</option>
-          <option value="dontwant">😶 Я просто не хочу</option>
-          <option value="cat">🐱 Виновата кошка</option>
-          <option value="deadline">⏰ Дедлайн наступил неожиданно, как зима</option>
-          <option value="meeting">📅 Я забыл(а) про встречу</option>
-          <option value="homework">📚 Задание не сделано по уважительной причине</option>
-        </select>
-      </div>
-
-      <div>
         <label for="style">Стиль отмазки</label>
         <select id="style">
-          <option value="official">📜 Официально-канцелярский</option>
-          <option value="drama">🎭 Драматично-трагический</option>
-          <option value="science">🔬 Псевдонаучный</option>
+          <option value="official">Официальный (строгий)</option>
+          <option value="dramatic">Драматичный (театральный)</option>
+          <option value="scientific">Научный (заумный)</option>
         </select>
       </div>
 
       <div>
-        <label for="recipient">Кому адресовано</label>
-        <input type="text" id="recipient" placeholder="Например: начальнику, преподавателю, самому себе">
+        <label for="extraDetail">Дополнительная деталь (необязательно)</label>
+        <textarea id="extraDetail" rows="2" placeholder="Например: кот сел на будильник и уснул"></textarea>
       </div>
 
-      <button class="btn" id="generateBtn">Сгенерировать профессиональную отмазку</button>
+      <button class="btn" id="generateBtn">Сгенерировать отмазку</button>
     </div>
 
     <div class="paper hidden" id="paper">
       <div id="docText"></div>
-      <div class="paper-seal">ОТДЕЛ<br>НЕПРЕОДОЛИМЫХ<br>ОБСТОЯТЕЛЬСТВ</div>
+      <div class="paper-seal">ОТДЕЛ<br>ОФИЦИАЛЬНЫХ<br>ОТМАЗОК</div>
     </div>
 
     <div class="btn-row no-print" style="margin-top:20px" id="resultButtons">
@@ -59,8 +46,45 @@
       <button class="btn btn-secondary" id="printBtn">🖨 Печать / PDF</button>
       <button class="btn btn-secondary" id="againBtn">🔁 Ещё отмазку</button>
     </div>
+
+    <!-- Секция добавления своих фраз -->
+    <div class="form-block no-print" style="margin-top: 40px; border-color: var(--accent-2);">
+      <h3 style="color: var(--accent-2); margin-bottom: 15px;">🛠 Моя фраза</h3>
+      <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 15px;">
+        Добавь свою фразу в любой стиль. Она станет частью генератора.
+      </p>
+      
+      <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px;">
+        <div>
+          <label>Стиль</label>
+          <select id="customStyle">
+            <option value="official">Официальный</option>
+            <option value="dramatic">Драматичный</option>
+            <option value="scientific">Научный</option>
+          </select>
+        </div>
+        <div>
+          <label>Часть фразы</label>
+          <select id="customPart">
+            <option value="prefixes">Начало</option>
+            <option value="middles">Середина</option>
+            <option value="suffixes">Конец</option>
+          </select>
+        </div>
+      </div>
+      
+      <div style="margin-top: 15px;">
+        <label>Текст фразы</label>
+        <textarea id="customPhrase" rows="2" placeholder="Например: Из-за квантового скачка в моей спальне время остановилось на 15 минут."></textarea>
+      </div>
+
+      <button class="btn" id="saveCustomBtn" style="margin-top: 15px; width: 100%;">Сохранить фразу</button>
+      <p id="customStatus" style="margin-top: 10px; font-size: 13px; color: var(--text-muted);"></p>
+    </div>
   </div>
 
+  <script src="config.js"></script>
+  <script src="storage.js"></script>
   <script src="excuses.js"></script>
 </body>
 </html>
