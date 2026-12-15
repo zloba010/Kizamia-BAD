@@ -1,1 +1,276 @@
+/* ============================================
+   Кизамия Бюро Абсурдных Документов
+   Общий стиль для хаба и всех генераторов
+   ============================================ */
 
+:root {
+  --bg: #0f0f16;
+  --bg-card: #1a1a24;
+  --bg-hover: #23232f;
+  --accent: #a78bfa;
+  --accent-2: #f472b6;
+  --text: #e8e8f0;
+  --text-muted: #9a9aac;
+  --border: #2e2e3d;
+  --paper: #fdfaf3;
+  --paper-text: #2a2a35;
+  --radius: 16px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 24px 16px 60px;
+}
+
+/* ---------- Хаб ---------- */
+
+.hub-header {
+  text-align: center;
+  margin: 40px 0 48px;
+  position: relative;
+}
+
+.stamp {
+  display: inline-block;
+  padding: 6px 14px;
+  border: 2px dashed var(--accent-2);
+  border-radius: 8px;
+  color: var(--accent-2);
+  font-size: 13px;
+  letter-spacing: 1px;
+  transform: rotate(-2deg);
+  margin-bottom: 20px;
+  user-select: none;
+}
+
+.hub-header h1 {
+  font-size: clamp(26px, 5vw, 40px);
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  text-decoration: none;
+  color: var(--text);
+  transition: transform 0.2s, background 0.2s, border-color 0.2s;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  background: var(--bg-hover);
+  border-color: var(--accent);
+}
+
+.card-icon {
+  font-size: 40px;
+}
+
+.card h2 {
+  font-size: 19px;
+}
+
+.card p {
+  color: var(--text-muted);
+  font-size: 14px;
+  flex-grow: 1;
+}
+
+.card-link {
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.hub-footer {
+  margin-top: 56px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.hub-footer .small {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+/* ---------- Страницы генераторов ---------- */
+
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 32px 0 8px;
+}
+
+.page-header h1 {
+  font-size: clamp(22px, 4vw, 30px);
+}
+
+.back-link {
+  display: inline-block;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 14px;
+  margin-bottom: 24px;
+}
+
+.back-link:hover {
+  color: var(--accent);
+}
+
+.page-desc {
+  color: var(--text-muted);
+  font-size: 15px;
+  margin-bottom: 28px;
+}
+
+.form-block {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  display: grid;
+  gap: 18px;
+}
+
+label {
+  font-size: 14px;
+  color: var(--text-muted);
+  display: block;
+  margin-bottom: 6px;
+}
+
+input[type="text"],
+select,
+textarea {
+  width: 100%;
+  padding: 12px 14px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+input[type="text"]:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--accent);
+}
+
+.btn {
+  padding: 13px 24px;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #14141c;
+  transition: transform 0.15s, opacity 0.15s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn-secondary {
+  background: var(--bg-hover);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent);
+}
+
+/* ---------- «Бумажный» документ ---------- */
+
+.paper {
+  background: var(--paper);
+  color: var(--paper-text);
+  border-radius: 10px;
+  padding: 36px 30px;
+  margin-top: 28px;
+  white-space: pre-wrap;
+  font-family: 'Times New Roman', Georgia, serif;
+  font-size: 16px;
+  line-height: 1.7;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.35);
+  position: relative;
+}
+
+.paper-seal {
+  position: absolute;
+  right: 24px;
+  bottom: 18px;
+  border: 3px double #b0304f;
+  color: #b0304f;
+  border-radius: 50%;
+  width: 92px;
+  height: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 11px;
+  font-family: 'Times New Roman', serif;
+  transform: rotate(12deg);
+  opacity: 0.75;
+  user-select: none;
+}
+
+.hidden {
+  display: none;
+}
+
+@media print {
+  body { background: #fff; }
+  .no-print { display: none !important; }
+  .paper { box-shadow: none; padding: 0; }
+}
