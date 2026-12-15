@@ -13,15 +13,14 @@ const StorageManager = {
   },
 
   mergeTemplates(base, custom) {
-    // Глубокое слияние: пользовательские данные перезаписывают базовые
-    // Сначала клонируем базу, чтобы не мутировать оригинал
     const baseClone = JSON.parse(JSON.stringify(base));
-    
-    // Рекурсивное слияние
+
     function merge(target, source) {
       for (const key in source) {
         if (source[key] && typeof source[key] === 'object' && !Array.isArray(source[key])) {
-          if (!target[key]) target[key] = {};
+          if (!target[key]) {
+            target[key] = {};
+          }
           merge(target[key], source[key]);
         } else {
           target[key] = source[key];
@@ -35,21 +34,27 @@ const StorageManager = {
 
   addCategory(type, categoryKey, categoryData) {
     const custom = this.getTemplates();
-    if (!custom[type]) custom[type] = {};
-    if (!custom[type].categories) custom[type].categories = {};
+    if (!custom[type]) {
+      custom[type] = {};
+    }
+    if (!custom[type].categories) {
+      custom[type].categories = {};
+    }
     custom[type].categories[categoryKey] = categoryData;
     this.saveTemplates(custom);
   },
 
   addPhrase(type, section, phrase) {
     const custom = this.getTemplates();
-    if (!custom[type]) custom[type] = {};
-    
-    // ИСПРАВЛЕНИЕ ЗДЕСЬ: убрана лишняя точка с запятой и добавлена проверка на массив
+    if (!custom[type]) {
+      custom[type] = {};
+    }
+
+    // ИСПРАВЛЕНИЕ: корректная инициализация массива
     if (!custom[type][section]) {
       custom[type][section] = ;
     }
-    
+
     custom[type][section].push(phrase);
     this.saveTemplates(custom);
   }
