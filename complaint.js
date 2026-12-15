@@ -1,6 +1,7 @@
 /* complaint.js */
 
 function pickRandom(arr) {
+  if (!arr || arr.length === 0) return "";
   return arr[Math.floor(Math.random() * arr.length)];
 }
 
@@ -21,11 +22,25 @@ function formatTime() {
   return pad(d.getHours()) + ":" + pad(d.getMinutes());
 }
 
-// Инициализация: объединяем базовые и пользовательские шаблоны
-let templates = StorageManager.mergeTemplates(TEMPLATES, StorageManager.getTemplates());
+// Глобальная переменная для шаблонов
+let templates = {};
+
+// Функция инициализации (вызывается при загрузке DOM)
+function initTemplates() {
+  // Проверяем, существуют ли объекты, прежде чем их использовать
+  if (typeof StorageManager !== 'undefined' && typeof TEMPLATES !== 'undefined') {
+    templates = StorageManager.mergeTemplates(TEMPLATES, StorageManager.getTemplates());
+  } else {
+    console.error("Ошибка: StorageManager или TEMPLATES не загружены!");
+    // Если ошибка критическая, можно fallback на базовые шаблоны, если они есть глобально
+    if (typeof TEMPLATES !== 'undefined') templates = TEMPLATES;
+  }
+}
 
 function populateCategories() {
   const select = document.getElementById("category");
+  if (!select || !templates || !templates.complaint?.categories) return;
+
   const cats = templates.complaint.categories;
   for (const key in cats) {
     const option = document.createElement("option");
@@ -37,6 +52,10 @@ function populateCategories() {
 
 function generateComplaint() {
   const catKey = document.getElementById("category").value;
+  if (!templates.complaint?.categories[catKey]) {
+    return "Ошибка: категория не найдена.";
+  }
+  
   const cat = templates.complaint.categories[catKey];
   const intensity = parseInt(document.getElementById("intensity").value, 10);
   const details = document.getElementById("details").value.trim();
@@ -81,22 +100,28 @@ let currentText = "";
 function showComplaint() {
   currentText = generateComplaint();
   const paper = document.getElementById("paper");
-  document.getElementById("docText").textContent = currentText;
-  paper.classList.remove("hidden");
-  document.getElementById("resultButtons").classList.remove("hidden");
-  paper.scrollIntoView({ behavior: "smooth", block: "start" });
+  if (paper) {
+    document.getElementById("docText").textContent = currentText;
+    paper.classList.remove("hidden");
+    document.getElementById("resultButtons").classList.remove("hidden");
+    paper.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
 }
 
 function copyText() {
+  if (!currentText) return;
   navigator.clipboard.writeText(currentText).then(() => {
     const btn = document.getElementById("copyBtn");
-    const old = btn.textContent;
-    btn.textContent = "✅ Скопировано!";
-    setTimeout(() => (btn.textContent = old), 1500);
+    if (btn) {
+      const old = btn.textContent;
+      btn.textContent = "✅ Скопировано!";
+      setTimeout(() => (btn.textContent = old), 1500);
+    }
   });
 }
 
 function downloadText() {
+  if (!currentText) return;
   const blob = new Blob([currentText], { type: "text/plain;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
@@ -118,21 +143,28 @@ function saveCustomCategory() {
     return;
   }
 
+  if (typeof StorageManager === 'undefined') {
+    status.textContent = "❌ Ошибка системы хранения.";
+    return;
+  }
+
   StorageManager.addCategory('complaint', key, {
     title: name,
     facts: [fact]
   });
 
-  // Обновляем глобальные шаблоны и выпадающий список
+  // Обновляем глобальные шаблоны
   templates = StorageManager.mergeTemplates(TEMPLATES, StorageManager.getTemplates());
+  
   const select = document.getElementById("category");
-  select.innerHTML = ''; // Очистить
-  populateCategories();
+  if (select) {
+    select.innerHTML = ''; 
+    populateCategories();
+  }
   
   status.textContent = "✅ Категория сохранена!";
   status.style.color = "#a78bfa";
   
-  // Очистить поля
   document.getElementById("customCatKey").value = '';
   document.getElementById("customCatName").value = '';
   document.getElementById("customCatFact").value = '';
@@ -141,16 +173,28 @@ function saveCustomCategory() {
 document.addEventListener("DOMContentLoaded", () => {
   const slider = document.getElementById("intensity");
   const label = document.getElementById("intensityValue");
-  slider.addEventListener("input", () => {
-    label.textContent = slider.value;
-  });
+  
+  if (slider && label) {
+    slider.addEventListener("input", () => {
+      label.textContent = slider.value;
+    });
+  }
 
+  // Сначала инициализируем шаблоны, потом заполняем категории
+  initTemplates();
   populateCategories();
 
-  document.getElementById("generateBtn").addEventListener("click", showComplaint);
-  document.getElementById("copyBtn").addEventListener("click", copyText);
-  document.getElementById("downloadBtn").addEventListener("click", downloadText);
-  document.getElementById("printBtn").addEventListener("click", () => window.print());
-  document.getElementById("againBtn").addEventListener("click", showComplaint);
-  document.getElementById("saveCustomBtn").addEventListener("click", saveCustomCategory);
+  const btnGenerate = document.getElementById("generateBtn");
+  const btnCopy = document.getElementById("copyBtn");
+  const btnDownload = document.getElementById("downloadBtn");
+  const btnPrint = document.getElementById("printBtn");
+  const btnAgain = document.getElementById("againBtn");
+  const btnSave = document.getElementById("saveCustomBtn");
+
+  if (btnGenerate) btnGenerate.addEventListener("click", showComplaint);
+  if (btnCopy) btnCopy.addEventListener("click", copyText);
+  if (btnDownload) btnDownload.addEventListener("click", downloadText);
+  if (btnPrint) btnPrint.addEventListener("click", () => window.print());
+  if (btnAgain) btnAgain.addEventListener("click", showComplaint);
+  if (btnSave) btnSave.addEventListener("click", saveCustomCategory);
 });
