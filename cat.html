@@ -14,33 +14,28 @@
       <h1>🐈 Документы для кота</h1>
     </div>
     <p class="page-desc no-print">
-      Официальный канал документооборота между котом и его обслуживающим персоналом.
-      Все документы заверяются мокрой печатью (лапой). Отказ в приёме — по настроению кота.
+      Приказы, акты и отчёты от лица Его Пушности.
     </p>
 
     <div class="form-block no-print">
       <div>
-        <label for="catName">Кличка кота (должностного лица)</label>
-        <input type="text" id="catName" placeholder="Например: Барсик, Мурзик, Его Пушность">
+        <label for="catName">Имя кота</label>
+        <input type="text" id="catName" value="Барсик" placeholder="Имя кота">
       </div>
 
       <div>
         <label for="docType">Тип документа</label>
         <select id="docType">
-          <option value="feed">🍗 Приказ о немедленной выдаче корма</option>
-          <option value="cable">⚡ Акт о погрызенном проводе</option>
-          <option value="sleep">💤 Заявление на сон 18 часов</option>
-          <option value="complaint">😾 Жалоба на хозяина</option>
-          <option value="report">📊 Ежемесячный отчёт о проделанной работе</option>
+          <!-- Заполняется JS -->
         </select>
       </div>
 
-      <button class="btn" id="generateBtn">Оформить документ от имени кота</button>
+      <button class="btn" id="generateBtn">Оформить документ</button>
     </div>
 
     <div class="paper hidden" id="paper">
       <div id="docText"></div>
-      <div class="paper-seal">ПЕЧАТЬ<br>(МОКРАЯ,<br>ЛАПА)</div>
+      <div class="paper-seal">КАНЦЕЛЯРИЯ<br>ЕГО<br>ПУШНОСТИ</div>
     </div>
 
     <div class="btn-row no-print" style="margin-top:20px" id="resultButtons">
@@ -49,8 +44,47 @@
       <button class="btn btn-secondary" id="printBtn">🖨 Печать / PDF</button>
       <button class="btn btn-secondary" id="againBtn">🔁 Ещё документ</button>
     </div>
+
+    <!-- Секция добавления своих документов -->
+    <div class="form-block no-print" style="margin-top: 40px; border-color: var(--accent-2);">
+      <h3 style="color: var(--accent-2); margin-bottom: 15px;">🛠 Мой документ для кота</h3>
+      <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 15px;">
+        Создай новый тип документа (например, "Жалоба на миску").
+      </p>
+      
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+        <div>
+          <label>Ключ (латиницей)</label>
+          <input type="text" id="customDocKey" placeholder="my_doc">
+        </div>
+        <div>
+          <label>Название (для меню)</label>
+          <input type="text" id="customDocName" placeholder="Жалоба на миску">
+        </div>
+      </div>
+      
+      <div style="margin-top: 15px;">
+        <label>Заголовок документа</label>
+        <input type="text" id="customDocTitle" placeholder="ЖАЛОБА НА МИСКУ">
+      </div>
+      
+      <div style="margin-top: 15px;">
+        <label>Текст документа (можно использовать \n для переноса строки)</label>
+        <textarea id="customDocBody" rows="4" placeholder="Я, кот [Имя], заявляю, что миска была холодной..."></textarea>
+      </div>
+      
+      <div style="margin-top: 15px;">
+        <label>Подпись/Заключение</label>
+        <input type="text" id="customDocFooter" placeholder="Подпись: (след лапы)">
+      </div>
+
+      <button class="btn" id="saveCustomBtn" style="margin-top: 15px; width: 100%;">Сохранить тип документа</button>
+      <p id="customStatus" style="margin-top: 10px; font-size: 13px; color: var(--text-muted);"></p>
+    </div>
   </div>
 
+  <script src="config.js"></script>
+  <script src="storage.js"></script>
   <script src="cat.js"></script>
 </body>
 </html>
