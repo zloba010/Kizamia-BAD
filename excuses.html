@@ -1,1 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Генератор официальных отмазок — Бюро Абсурдных Документов</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <a class="back-link no-print" href="index.html">← Вернуться в бюро</a>
 
+    <div class="page-header no-print">
+      <h1>🎩 Генератор официальных отмазок</h1>
+    </div>
+    <p class="page-desc no-print">
+      Мы не умеем исправлять ситуацию. Мы умеем описывать её так,
+      чтобы вина звучала как обстоятельство непреодолимой научной силы.
+    </p>
+
+    <div class="form-block no-print">
+      <div>
+        <label for="situation">Что случилось на самом деле</label>
+        <select id="situation">
+          <option value="overslept">😴 Я проспал(а)</option>
+          <option value="dontwant">😶 Я просто не хочу</option>
+          <option value="cat">🐱 Виновата кошка</option>
+          <option value="deadline">⏰ Дедлайн наступил неожиданно, как зима</option>
+          <option value="meeting">📅 Я забыл(а) про встречу</option>
+          <option value="homework">📚 Задание не сделано по уважительной причине</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="style">Стиль отмазки</label>
+        <select id="style">
+          <option value="official">📜 Официально-канцелярский</option>
+          <option value="drama">🎭 Драматично-трагический</option>
+          <option value="science">🔬 Псевдонаучный</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="recipient">Кому адресовано</label>
+        <input type="text" id="recipient" placeholder="Например: начальнику, преподавателю, самому себе">
+      </div>
+
+      <button class="btn" id="generateBtn">Сгенерировать профессиональную отмазку</button>
+    </div>
+
+    <div class="paper hidden" id="paper">
+      <div id="docText"></div>
+      <div class="paper-seal">ОТДЕЛ<br>НЕПРЕОДОЛИМЫХ<br>ОБСТОЯТЕЛЬСТВ</div>
+    </div>
+
+    <div class="btn-row no-print" style="margin-top:20px" id="resultButtons">
+      <button class="btn btn-secondary" id="copyBtn">📋 Скопировать</button>
+      <button class="btn btn-secondary" id="downloadBtn">💾 Скачать .txt</button>
+      <button class="btn btn-secondary" id="printBtn">🖨 Печать / PDF</button>
+      <button class="btn btn-secondary" id="againBtn">🔁 Ещё отмазку</button>
+    </div>
+  </div>
+
+  <script src="excuses.js"></script>
+</body>
+</html>
