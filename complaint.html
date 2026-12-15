@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Генератор жалоб на всё подряд — Бюро Абсурдных Документов</title>
+  <title>Генератор жалоб — Бюро Абсурдных Документов</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -15,19 +15,13 @@
     </div>
     <p class="page-desc no-print">
       Официальное заявление о том, что мир не соответствует вашим ожиданиям.
-      Рассматривается: никогда. Удовлетворение: гарантировано.
     </p>
 
     <div class="form-block no-print">
       <div>
         <label for="category">Что нарушило ваш покой сегодня</label>
         <select id="category">
-          <option value="coffee">☕ Остыл кофе (и жизнь заодно)</option>
-          <option value="neighbor">🏠 Сосед ведёт себя как сосед</option>
-          <option value="bus">🚌 Транспорт прибыл не тогда, когда я мысленно его вызвал</option>
-          <option value="internet">📶 Интернет ведёт себя как интернет</option>
-          <option value="weather">🌤 Погода посмела быть собой</option>
-          <option value="stairs">🪜 Лестница оказалась выше, чем я думал</option>
+          <!-- Опции будут заполнены JS -->
         </select>
       </div>
 
@@ -55,8 +49,37 @@
       <button class="btn btn-secondary" id="printBtn">🖨 Печать / PDF</button>
       <button class="btn btn-secondary" id="againBtn">🔁 Ещё жалобу</button>
     </div>
+
+    <!-- Секция добавления своих шаблонов -->
+    <div class="form-block no-print" style="margin-top: 40px; border-color: var(--accent-2);">
+      <h3 style="color: var(--accent-2); margin-bottom: 15px;">🛠 Мой шаблон</h3>
+      <p style="color: var(--text-muted); font-size: 14px; margin-bottom: 15px;">
+        Добавь свою категорию нарушения или фразу. Она сохранится в браузере и будет доступна всегда.
+      </p>
+      
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+        <div>
+          <label>Ключ категории (латиницей, без пробелов, например: my_issue)</label>
+          <input type="text" id="customCatKey" placeholder="my_issue">
+        </div>
+        <div>
+          <label>Название категории (для отображения)</label>
+          <input type="text" id="customCatName" placeholder="Моя уникальная проблема">
+        </div>
+      </div>
+      
+      <div style="margin-top: 15px;">
+        <label>Факт нарушения (фраза, которая попадет в текст)</label>
+        <textarea id="customCatFact" rows="2" placeholder="Например: Вселенная забыла включить солнце сегодня утром"></textarea>
+      </div>
+
+      <button class="btn" id="saveCustomBtn" style="margin-top: 15px; width: 100%;">Сохранить в мои шаблоны</button>
+      <p id="customStatus" style="margin-top: 10px; font-size: 13px; color: var(--text-muted);"></p>
+    </div>
   </div>
 
+  <script src="config.js"></script>
+  <script src="storage.js"></script>
   <script src="complaint.js"></script>
 </body>
 </html>
