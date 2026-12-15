@@ -1,1 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Генератор жалоб на всё подряд — Бюро Абсурдных Документов</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <a class="back-link no-print" href="index.html">← Вернуться в бюро</a>
 
+    <div class="page-header no-print">
+      <h1>📢 Генератор жалоб на всё подряд</h1>
+    </div>
+    <p class="page-desc no-print">
+      Официальное заявление о том, что мир не соответствует вашим ожиданиям.
+      Рассматривается: никогда. Удовлетворение: гарантировано.
+    </p>
+
+    <div class="form-block no-print">
+      <div>
+        <label for="category">Что нарушило ваш покой сегодня</label>
+        <select id="category">
+          <option value="coffee">☕ Остыл кофе (и жизнь заодно)</option>
+          <option value="neighbor">🏠 Сосед ведёт себя как сосед</option>
+          <option value="bus">🚌 Транспорт прибыл не тогда, когда я мысленно его вызвал</option>
+          <option value="internet">📶 Интернет ведёт себя как интернет</option>
+          <option value="weather">🌤 Погода посмела быть собой</option>
+          <option value="stairs">🪜 Лестница оказалась выше, чем я думал</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="intensity">Уровень негодования: <span id="intensityValue">5</span> из 10</label>
+        <input type="range" id="intensity" min="1" max="10" value="5" style="width:100%">
+      </div>
+
+      <div>
+        <label for="details">Детали происшествия (необязательно)</label>
+        <textarea id="details" rows="3" placeholder="Например: остыл за 4 минуты 20 секунд. Я засекала."></textarea>
+      </div>
+
+      <button class="btn" id="generateBtn">Оформить жалобу официально</button>
+    </div>
+
+    <div class="paper hidden" id="paper">
+      <div id="docText"></div>
+      <div class="paper-seal">ОТДЕЛ<br>БЫТОВОЙ<br>НЕГОДОВАНИЙ</div>
+    </div>
+
+    <div class="btn-row no-print" style="margin-top:20px" id="resultButtons">
+      <button class="btn btn-secondary" id="copyBtn">📋 Скопировать</button>
+      <button class="btn btn-secondary" id="downloadBtn">💾 Скачать .txt</button>
+      <button class="btn btn-secondary" id="printBtn">🖨 Печать / PDF</button>
+      <button class="btn btn-secondary" id="againBtn">🔁 Ещё жалобу</button>
+    </div>
+  </div>
+
+  <script src="complaint.js"></script>
+</body>
+</html>
