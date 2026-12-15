@@ -50,7 +50,7 @@ const StorageManager = {
       custom[type] = {};
     }
 
-    // ИСПРАВЛЕНИЕ: корректная инициализация массива
+    // ИСПРАВЛЕНИЕ: корректная инициализация пустого массива
     if (!custom[type][section]) {
       custom[type][section] = ;
     }
