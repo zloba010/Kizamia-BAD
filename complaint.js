@@ -1,4 +1,6 @@
-/* complaint.js */
+/* complaint.js — генератор жалоб на всё подряд */
+
+// ---------- Служебные функции ----------
 
 function pickRandom(arr) {
   if (!arr || arr.length === 0) {
@@ -24,22 +26,32 @@ function formatTime() {
   return pad(d.getHours()) + ':' + pad(d.getMinutes());
 }
 
+// ---------- Инициализация шаблонов ----------
+
 let templates = {};
 
 function initTemplates() {
-  if (typeof StorageManager !== 'undefined' && typeof TEMPLATES !== 'undefined') {
-    templates = StorageManager.mergeTemplates(TEMPLATES, StorageManager.getTemplates());
-  } else {
-    console.error('Ошибка: StorageManager или TEMPLATES не загружены!');
-    if (typeof TEMPLATES !== 'undefined') {
-      templates = TEMPLATES;
+  // Копируем базовые шаблоны из config.js
+  templates = JSON.parse(JSON.stringify(TEMPLATES));
+
+  // Подмешиваем пользовательские категории из storage.js
+  if (typeof StorageManager !== 'undefined') {
+    const custom = StorageManager.getCustom('complaint');
+    if (custom && custom.categories) {
+      for (const key in custom.categories) {
+        templates.complaint.categories[key] = custom.categories[key];
+      }
     }
+  } else {
+    console.error('StorageManager не загружен — проверьте подключение storage.js');
   }
 }
 
+// ---------- Заполнение списка категорий ----------
+
 function populateCategories() {
   const select = document.getElementById('category');
-  if (!select || !templates || !templates.complaint?.categories) {
+  if (!select || !templates || !templates.complaint || !templates.complaint.categories) {
     return;
   }
 
@@ -52,9 +64,11 @@ function populateCategories() {
   }
 }
 
+// ---------- Генерация документа ----------
+
 function generateComplaint() {
   const catKey = document.getElementById('category').value;
-  if (!templates.complaint?.categories[catKey]) {
+  if (!catKey || !templates.complaint.categories[catKey]) {
     return 'Ошибка: категория не найдена.';
   }
 
@@ -102,6 +116,8 @@ function generateComplaint() {
   return text;
 }
 
+// ---------- Показ, копирование, скачивание ----------
+
 let currentText = '';
 
 function showComplaint() {
@@ -142,6 +158,8 @@ function downloadText() {
   URL.revokeObjectURL(url);
 }
 
+// ---------- Сохранение пользовательской категории ----------
+
 function saveCustomCategory() {
   const key = document.getElementById('customCatKey').value.trim();
   const name = document.getElementById('customCatName').value.trim();
@@ -150,6 +168,13 @@ function saveCustomCategory() {
 
   if (!key || !name || !fact) {
     status.textContent = '❌ Заполните все поля!';
+    status.style.color = '#f472b6';
+    return;
+  }
+
+  // Проверяем, что ключ латиницей и без пробелов
+  if (!/^[a-z0-9_]+$/i.test(key)) {
+    status.textContent = '❌ Ключ — только латиница, цифры и подчёркивания (например: my_issue)';
     status.style.color = '#f472b6';
     return;
   }
@@ -164,21 +189,23 @@ function saveCustomCategory() {
     facts: [fact]
   });
 
-  templates = StorageManager.mergeTemplates(TEMPLATES, StorageManager.getTemplates());
-
+  // Пересобираем шаблоны и список категорий
+  initTemplates();
   const select = document.getElementById('category');
   if (select) {
     select.innerHTML = '';
     populateCategories();
   }
 
-  status.textContent = '✅ Категория сохранена!';
+  status.textContent = '✅ Категория сохранена! Она уже в списке.';
   status.style.color = '#a78bfa';
 
   document.getElementById('customCatKey').value = '';
   document.getElementById('customCatName').value = '';
   document.getElementById('customCatFact').value = '';
 }
+
+// ---------- Инициализация страницы ----------
 
 document.addEventListener('DOMContentLoaded', () => {
   const slider = document.getElementById('intensity');
