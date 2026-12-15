@@ -3,59 +3,37 @@
 const StorageManager = {
   key: 'absurd_bureau_templates',
 
-  getTemplates() {
-    const stored = localStorage.getItem(this.key);
-    return stored ? JSON.parse(stored) : {};
+  getTemplates: function () {
+    try {
+      const stored = localStorage.getItem(this.key);
+      return stored ? JSON.parse(stored) : {};
+    } catch (e) {
+      return {};
+    }
   },
 
-  saveTemplates(custom) {
+  saveTemplates: function (custom) {
     localStorage.setItem(this.key, JSON.stringify(custom));
   },
 
-  mergeTemplates(base, custom) {
-    const baseClone = JSON.parse(JSON.stringify(base));
-
-    function merge(target, source) {
-      for (const key in source) {
-        if (source[key] && typeof source[key] === 'object' && !Array.isArray(source[key])) {
-          if (!target[key]) {
-            target[key] = {};
-          }
-          merge(target[key], source[key]);
-        } else {
-          target[key] = source[key];
-        }
-      }
-      return target;
-    }
-
-    return merge(baseClone, custom);
-  },
-
-  addCategory(type, categoryKey, categoryData) {
+  addCategory: function (type, categoryKey, categoryData) {
     const custom = this.getTemplates();
-    if (!custom[type]) {
-      custom[type] = {};
-    }
-    if (!custom[type].categories) {
-      custom[type].categories = {};
-    }
+    if (!custom[type]) { custom[type] = {}; }
+    if (!custom[type].categories) { custom[type].categories = {}; }
     custom[type].categories[categoryKey] = categoryData;
     this.saveTemplates(custom);
   },
 
-  addPhrase(type, section, phrase) {
+  addPhrase: function (type, section, phrase) {
     const custom = this.getTemplates();
-    if (!custom[type]) {
-      custom[type] = {};
-    }
-
-    // ИСПРАВЛЕНИЕ: корректная инициализация пустого массива
-    if (!custom[type][section]) {
-      custom[type][section] = ;
-    }
-
+    if (!custom[type]) { custom[type] = {}; }
+    if (!custom[type][section]) { custom[type][section] = []; }
     custom[type][section].push(phrase);
     this.saveTemplates(custom);
+  },
+
+  getCustom: function (type) {
+    const custom = this.getTemplates();
+    return (custom && custom[type]) ? custom[type] : {};
   }
 };
